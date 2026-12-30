@@ -1,0 +1,35 @@
+[[main]]
+  identifier = "arquivo"
+  name = "Arquivo"
+  url = "/arquivo/"
+  weight = 10
+
+[[main]]
+  identifier = "series"
+  name = "Séries"
+  url = "/series/"
+  weight = 20
+
+[[main]]
+  identifier = "categories"
+  name = "Categorias"
+  url = "/categories/"
+  weight = 30
+
+[[main]]
+  identifier = "tags"
+  name = "Tags"
+  url = "/tags/"
+  weight = 40
+
+[[main]]
+  identifier = "busca"
+  name = "Busca"
+  url = "/busca/"
+  weight = 50
+
+[[main]]
+  identifier = "site-principal"
+  name = "mateusfccp.me"
+  url = "https://mateusfccp.me"
+  weight = 60

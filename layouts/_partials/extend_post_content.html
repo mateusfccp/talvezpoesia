@@ -1,0 +1,76 @@
+{{- with .Params.series -}}
+  {{- $current := $.RelPermalink -}}
+  {{- $seriesMap := hugo.Data.series -}}
+  {{- range . -}}
+    {{- $seriesName := . -}}
+    {{- $seriesSlug := $seriesName | urlize -}}
+    {{- $termPage := site.GetPage (printf "/series/%s" $seriesSlug) -}}
+    {{- if $termPage -}}
+      {{- $seriesData := "" -}}
+      {{- if $seriesMap -}}
+        {{- $seriesData = index $seriesMap $seriesSlug -}}
+      {{- end -}}
+      {{- if and $seriesData $seriesData.timeline -}}
+        <aside class="series-box series-timeline-box" aria-label="Linha do tempo — Série Poética: {{ $seriesName }}">
+          <div class="series-box-header">
+            <p class="series-box-title">
+              Série Poética: <a href="{{ $termPage.RelPermalink }}">{{ $seriesName }}</a>
+            </p>
+            {{- with $seriesData.subtitle }}
+              <p class="series-box-subtitle">{{ . }}</p>
+            {{- end }}
+          </div>
+          <ol class="series-timeline">
+            {{- range $i, $step := $seriesData.timeline -}}
+              {{- $target := site.GetPage (printf "/posts/%s" $step.slug) -}}
+              {{- $isCurrent := and $target (eq $target.RelPermalink $current) -}}
+              {{- $href := "" -}}
+              {{- if $target -}}
+                {{- $href = $target.RelPermalink -}}
+                {{- with $step.anchor -}}
+                  {{- $href = printf "%s#%s" $target.RelPermalink . -}}
+                {{- end -}}
+              {{- end -}}
+              <li class="timeline-item{{ if $isCurrent }} is-current{{ end }}"{{ if $isCurrent }} aria-current="page"{{ end }}>
+                <span class="timeline-marker" aria-hidden="true">{{ add $i 1 }}</span>
+                <div class="timeline-body">
+                  <span class="timeline-title">
+                    {{- if $isCurrent -}}
+                      {{- with $step.anchor -}}
+                        <a href="#{{ . }}"><strong>{{ $step.title }}</strong></a>
+                      {{- else -}}
+                        <strong>{{ $step.title }}</strong>
+                      {{- end -}}
+                    {{- else if $target -}}
+                      <a href="{{ $href }}">{{ $step.title }}</a>
+                    {{- else -}}
+                      {{ $step.title }}
+                    {{- end -}}
+                  </span>
+                </div>
+              </li>
+            {{- end -}}
+          </ol>
+        </aside>
+      {{- else -}}
+        <aside class="series-box" aria-label="Série: {{ $seriesName }}">
+          <p class="series-box-title">
+            Série: <a href="{{ $termPage.RelPermalink }}">{{ $seriesName }}</a>
+          </p>
+          <ul class="series-box-list">
+            {{- range $termPage.Pages.ByDate -}}
+              <li{{ if eq .RelPermalink $current }} class="is-current"{{ end }}>
+                {{- if eq .RelPermalink $current -}}
+                  <strong>{{ .Title }}</strong>
+                {{- else -}}
+                  <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                {{- end -}}
+                {{- with .Params.seriesNote }}<span class="series-note">&nbsp;— {{ . }}</span>{{ end -}}
+              </li>
+            {{- end -}}
+          </ul>
+        </aside>
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

@@ -1,0 +1,3 @@
+<section{{- with .Get "id" }} id="{{ . }}"{{ end }} class="poema" aria-label="{{ .Get "label" | default "Poema" }}">
+  {{- .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block") -}}
+</section>

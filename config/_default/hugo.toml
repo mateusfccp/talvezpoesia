@@ -1,0 +1,37 @@
+baseURL = "https://talvezpoesia.mateusfccp.me/"
+defaultContentLanguage = "pt"
+enableRobotsTXT = true
+timeZone = "America/Sao_Paulo"
+timeout = "180s"
+
+[pagination]
+  pagerSize = 10
+
+[permalinks]
+  [permalinks.page]
+    posts = "/posts/:slug/"
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+  series = "series"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[services]
+  [services.disqus]
+    shortname = "talvezpoesia"
+
+[imaging]
+  resampleFilter = "lanczos"
+  bgColor = "ffffff"
+
+  [imaging.avif]
+    compression = "lossy"
+    encoderSpeed = 8
+    hint = "drawing"
+    quality = 80
+
+  [imaging.jpeg]
+    quality = 85

@@ -1,0 +1,177 @@
+/* Tipografia literária para poemas */
+.md-content .poema {
+    font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    font-size: 1.08rem;
+    line-height: 1.85;
+    margin: 1.5rem 0 2rem;
+    padding: 1.15rem 1.4rem;
+    border-inline-start: 2px solid var(--tertiary);
+    background: rgba(0, 0, 0, 0.018);
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.md-content .poema p {
+    margin-bottom: 1.15em;
+}
+
+.md-content .poema p:last-child {
+    margin-bottom: 0;
+}
+
+/* Capas proporcionais (especialmente ilustrações retrato) */
+.entry-cover picture {
+    display: block;
+}
+
+.post-single .entry-cover img {
+    max-height: 560px;
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+    display: block;
+}
+
+.entry-cover figcaption {
+    font-size: 0.85rem;
+    color: var(--secondary);
+    text-align: center;
+    margin-top: 0.5rem;
+}
+
+/* Caixa de navegação da série */
+.series-box {
+    margin: 2rem 0 1rem;
+    padding: 1.15rem 1.35rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--code-bg);
+}
+
+.md-content [id] {
+    scroll-margin-top: 2rem;
+}
+
+.series-box-header {
+    margin-bottom: 0.9rem;
+}
+
+.series-box-title {
+    font-weight: 600;
+    margin: 0;
+    color: var(--primary);
+    line-height: 1.4;
+}
+
+.series-box-title a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.series-box-subtitle {
+    margin: 0.15rem 0 0;
+    font-size: 0.85rem;
+    color: var(--secondary);
+}
+
+/* Lista simples (fallback para séries não cronológicas) */
+.series-box-list {
+    margin: 0.65rem 0 0;
+    padding-inline-start: 1.25rem;
+    line-height: 1.7;
+    color: var(--content);
+}
+
+.series-box-list li {
+    margin-bottom: 0.25rem;
+}
+
+.series-box-list li.is-current strong {
+    color: var(--primary);
+}
+
+.series-box-list a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.series-note {
+    font-size: 0.9rem;
+    color: var(--secondary);
+}
+
+/* Timeline cronológica opt-in */
+.series-timeline {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    position: relative;
+}
+
+.series-timeline::before {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: 14px;
+    bottom: 14px;
+    width: 2px;
+    background: var(--tertiary);
+}
+
+.timeline-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    position: relative;
+    padding-bottom: 0.7rem;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-marker {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    background: var(--theme);
+    border: 2px solid var(--tertiary);
+    color: var(--secondary);
+    position: relative;
+    z-index: 1;
+}
+
+.timeline-item.is-current .timeline-marker {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--theme);
+}
+
+.timeline-body {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.timeline-title {
+    font-size: 0.96rem;
+    line-height: 1.45;
+    color: var(--content);
+}
+
+.timeline-title a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.timeline-item.is-current .timeline-title strong,
+.timeline-item.is-current .timeline-title a {
+    color: var(--primary);
+}
+

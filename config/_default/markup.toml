@@ -1,0 +1,9 @@
+[goldmark]
+  [goldmark.parser]
+    [goldmark.parser.attribute]
+      block = true
+  [goldmark.renderer]
+    hardWraps = true
+
+[highlight]
+  noClasses = false

@@ -1,0 +1,41 @@
+env = "production"
+author = "Mateus Felipe C. C. Pinto"
+description = "Poucos versos, muitos significados."
+defaultTheme = "light"
+disableThemeToggle = true
+DateFormat = ":date_long"
+
+ShowReadingTime = true
+ShowShareButtons = true
+ShowPostNavLinks = true
+ShowBreadCrumbs = true
+ShowCodeCopyButtons = false
+ShowWordCount = false
+ShowRssButtonInSectionTermList = true
+UseHugoToc = false
+comments = true
+mainSections = ["posts"]
+
+[homeInfoParams]
+  Title = "Talvez Poesia"
+  Content = "Poucos versos, muitos significados."
+
+[cover]
+  responsiveImages = true
+  linkFullImages = true
+
+[assets]
+  favicon = "favicon.png"
+  favicon16x16 = "favicon.png"
+  favicon32x32 = "favicon.png"
+  apple_touch_icon = "favicon.png"
+  theme_color = "#ffffff"
+
+[fuseOpts]
+  isCaseSensitive = false
+  shouldSort = true
+  location = 0
+  distance = 1000
+  threshold = 0.4
+  minMatchCharLength = 2
+  keys = ["title", "permalink", "summary", "content"]

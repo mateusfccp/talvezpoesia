@@ -1,0 +1,71 @@
+{{- with .cxt }}
+{{- if (and .Params.cover.image (not $.isHidden)) }}
+<figure class="entry-cover">
+    {{- $eager := or $.IsSingle $.isFirst }}
+    {{- $loading := cond $eager "eager" "lazy" }}
+    {{- $addLink := (and site.Params.cover.linkFullImages $.IsSingle) }}
+    {{- $prod := (hugo.IsProduction | or (eq site.Params.env "production")) }}
+    {{- $alt := (.Params.cover.alt | default .Params.cover.caption | plainify) }}
+    {{- $responsiveImages := (.Params.cover.responsiveImages | default site.Params.cover.responsiveImages) | default true }}
+
+    {{- $cover := (.Resources.ByType "image").GetMatch (printf "*%s*" (.Params.cover.image)) }}
+    {{- if not $cover }}
+        {{- $cover = (resources.ByType "image").GetMatch (printf "*%s*" (.Params.cover.image)) }}
+    {{- end }}
+
+    {{- $sizes := slice 360 480 720 1080 1500 }}
+    {{- $imgSizes := "(min-width: 768px) 720px, 100vw" }}
+
+    {{- $imgdl := (.Params.cover.image) | absURL }}
+    {{- if $cover }}
+        {{- $imgdl = $cover.Permalink }}
+    {{- end }}
+
+    {{- if $addLink }}
+        <a href="{{ $imgdl }}" target="_blank" rel="noopener noreferrer">
+    {{- end }}
+
+    {{- if $cover }}
+        {{- if (and (reflect.IsImageResourceProcessable $cover) $responsiveImages $prod) }}
+            {{- $avifSrcset := slice }}
+            {{- $fallbackSrcset := slice }}
+            {{- range $size := $sizes }}
+                {{- if gt $cover.Width $size }}
+                    {{- $avifResized := $cover.Process (printf "resize %dx avif" $size) }}
+                    {{- $avifSrcset = $avifSrcset | append (printf "%s %dw" $avifResized.Permalink $size) }}
+                    {{- $fbResized := $cover.Resize (printf "%dx" $size) }}
+                    {{- $fallbackSrcset = $fallbackSrcset | append (printf "%s %dw" $fbResized.Permalink $size) }}
+                {{- end }}
+            {{- end }}
+            {{- $avifFull := $cover.Process "avif" }}
+            {{- $avifSrcset = $avifSrcset | append (printf "%s %dw" $avifFull.Permalink $cover.Width) }}
+            {{- $fallbackSrcset = $fallbackSrcset | append (printf "%s %dw" $cover.Permalink $cover.Width) }}
+            <picture>
+                <source type="image/avif" srcset="{{ delimit $avifSrcset ", " }}" sizes="{{ $imgSizes }}">
+                <img loading="{{ $loading }}"{{ if $eager }} fetchpriority="high"{{ end }} decoding="async"
+                    srcset="{{ delimit $fallbackSrcset ", " }}"
+                    src="{{ $cover.Permalink }}"
+                    sizes="{{ $imgSizes }}"
+                    width="{{ $cover.Width }}" height="{{ $cover.Height }}"
+                    alt="{{ $alt }}">
+            </picture>
+        {{- else }}
+            <img loading="{{ $loading }}"{{ if $eager }} fetchpriority="high"{{ end }} decoding="async"
+                src="{{ $imgdl }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}" alt="{{ $alt }}">
+        {{- end }}
+    {{- else }}
+        <img loading="{{ $loading }}"{{ if $eager }} fetchpriority="high"{{ end }} decoding="async" src="{{ $imgdl }}" alt="{{ $alt }}">
+    {{- end }}
+
+    {{- if $addLink }}
+        </a>
+    {{- end }}
+
+    {{- if $.IsSingle }}
+        {{- with .Params.cover.caption }}
+            <figcaption>{{ . | markdownify }}</figcaption>
+        {{- end }}
+    {{- end }}
+</figure>
+{{- end }}
+{{- end }}

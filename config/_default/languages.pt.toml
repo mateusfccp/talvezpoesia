@@ -1,0 +1,8 @@
+locale = "pt-BR"
+label = "Português"
+direction = "ltr"
+weight = 1
+title = "Talvez Poesia"
+
+[params]
+  description = "Poucos versos, muitos significados."
