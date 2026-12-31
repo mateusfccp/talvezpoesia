@@ -18,7 +18,7 @@
 
     {{- $imgdl := (.Params.cover.image) | absURL }}
     {{- if $cover }}
-        {{- $imgdl = $cover.Permalink }}
+        {{- $imgdl = $cover.RelPermalink }}
     {{- end }}
 
     {{- if $addLink }}
@@ -32,19 +32,19 @@
             {{- range $size := $sizes }}
                 {{- if gt $cover.Width $size }}
                     {{- $avifResized := $cover.Process (printf "resize %dx avif" $size) }}
-                    {{- $avifSrcset = $avifSrcset | append (printf "%s %dw" $avifResized.Permalink $size) }}
+                    {{- $avifSrcset = $avifSrcset | append (printf "%s %dw" $avifResized.RelPermalink $size) }}
                     {{- $fbResized := $cover.Resize (printf "%dx" $size) }}
-                    {{- $fallbackSrcset = $fallbackSrcset | append (printf "%s %dw" $fbResized.Permalink $size) }}
+                    {{- $fallbackSrcset = $fallbackSrcset | append (printf "%s %dw" $fbResized.RelPermalink $size) }}
                 {{- end }}
             {{- end }}
             {{- $avifFull := $cover.Process "avif" }}
-            {{- $avifSrcset = $avifSrcset | append (printf "%s %dw" $avifFull.Permalink $cover.Width) }}
-            {{- $fallbackSrcset = $fallbackSrcset | append (printf "%s %dw" $cover.Permalink $cover.Width) }}
+            {{- $avifSrcset = $avifSrcset | append (printf "%s %dw" $avifFull.RelPermalink $cover.Width) }}
+            {{- $fallbackSrcset = $fallbackSrcset | append (printf "%s %dw" $cover.RelPermalink $cover.Width) }}
             <picture>
                 <source type="image/avif" srcset="{{ delimit $avifSrcset ", " }}" sizes="{{ $imgSizes }}">
                 <img loading="{{ $loading }}"{{ if $eager }} fetchpriority="high"{{ end }} decoding="async"
                     srcset="{{ delimit $fallbackSrcset ", " }}"
-                    src="{{ $cover.Permalink }}"
+                    src="{{ $cover.RelPermalink }}"
                     sizes="{{ $imgSizes }}"
                     width="{{ $cover.Width }}" height="{{ $cover.Height }}"
                     alt="{{ $alt }}">
